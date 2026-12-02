@@ -1,17 +1,28 @@
+// Mae Schweller
+// Comsc-210 lab 37
+
 #include <iostream>
+#include <string>
 using namespace std;
 
+int sum_ascii(string);
 
 int main() {
-    char a = 'A';
-    cout << a << endl;
-    cout << (int) a << endl;
-    int b = 66;
-    cout << b << endl;
-    cout << (char) b << endl;
-    
+    string input;
+    cout << "enter string to sum ascii of: ";
+    cin >> input;
+    cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;
 
     return 0;
+}
+
+int sum_ascii(string str) {
+    int sum = 0;
+    for (int i = 0; i < str.size(); ++i) {
+        char currentChar = str.at(i);
+        sum += (int) currentChar;
+    }
+    return sum;
 }
 
 /* 
