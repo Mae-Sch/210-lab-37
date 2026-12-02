@@ -6,6 +6,7 @@
 #include <fstream>
 #include <map>
 #include <list>
+#include <iomanip>
 using namespace std;
 
 int gen_hash_index(string);
@@ -39,11 +40,21 @@ int main() {
             // gets current list at that hash index,
             // appends the current string
             // then replaces the list in the hash table with new list
-            list<string> prevList = hash_table.find(hashIndex).second;
+            list<string> prevList = hash_table.at(hashIndex);
             prevList.push_back(currentStr);
             hash_table.insert({hashIndex, prevList});
         }
         inFile >> currentStr;
+    }
+
+    int num = 0
+    for (auto it : hash_table) {
+        ++num
+        if (num > 100) {
+            break;
+        }
+        cout << setw(16) << "Key" << setw(16) << ""
+    
     }
 
     return 0;
