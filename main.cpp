@@ -3,15 +3,34 @@
 
 #include <iostream>
 #include <string>
+#include <fstream>
 using namespace std;
 
 int sum_ascii(string);
 
 int main() {
-    string input;
+    // testing code
+    /*string input;
     cout << "enter string to sum ascii of: ";
     cin >> input;
-    cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;
+    cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;*/
+
+    ifstream inFile("lab-37-data-3.txt");
+
+    if (!inFile) {
+        cout << "File could not be opened\n";
+        return -1;
+    }
+
+    int totalSum = 0;
+    string currentStr;
+    inFile >> currentStr;
+    while (!inFile.eof()) {
+        totalSum += sum_ascii(currentStr);
+        inFile >> currentStr;
+    }
+
+    cout << "Total of all ascii is " << totalSum << endl;
 
     return 0;
 }
