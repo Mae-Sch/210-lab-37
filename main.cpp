@@ -4,9 +4,11 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <map>
+#include <list>
 using namespace std;
 
-int sum_ascii(string);
+int gen_hash_index(string);
 
 int main() {
     // testing code
@@ -15,6 +17,8 @@ int main() {
     cin >> input;
     cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;*/
 
+    map<int, list<string>> hash_table;
+
     ifstream inFile("lab-37-data-3.txt");
 
     if (!inFile) {
@@ -22,20 +26,25 @@ int main() {
         return -1;
     }
 
-    int totalSum = 0;
+    // reads each code into the hashmap, with the sum of its ascii codes as the index
     string currentStr;
     inFile >> currentStr;
     while (!inFile.eof()) {
-        totalSum += sum_ascii(currentStr);
+        int hashIndex = gen_hash_index(currentStr);
+
+        if (!hash_table.find(hashIndex)) {
+            lis<string> = {}
+            hash_table.insert({hashIndex, currentStr});
+        } else {
+            cout << "duplicate hash value\n";
+        }
         inFile >> currentStr;
     }
-
-    cout << "Total of all ascii is " << totalSum << endl;
 
     return 0;
 }
 
-int sum_ascii(string str) {
+int gen_hash_index(string str) {
     int sum = 0;
     for (int i = 0; i < str.size(); ++i) {
         char currentChar = str.at(i);
