@@ -53,17 +53,16 @@ int main() {
     int num = 0;
     cout << setw(3) << "# " << setw(16) << "Key" << setw(16) << "Codes\n";
     for (auto it : hash_table) {
-        ++num;
-        if (num > 100) {
+
+        for (auto i : it.second) {
+            ++num;
+            if (num > 100) {
             break;
         }
         cout << setw(3) << num << ":";
         cout << setw(16) << it.first << setw(16);
-
-        for (auto i : it.second) {
-            cout << i << ", ";
+        cout << i << endl;
         }
-        cout << endl << endl << endl;
     
     }
     cout << endl;
