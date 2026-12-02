@@ -32,18 +32,25 @@ int main() {
     inFile >> currentStr;
     while (!inFile.eof()) {
         int hashIndex = gen_hash_index(currentStr);
-        
-        if (!hash_table.at(hashIndex) == hash_table.end()) {
-            cout << "ruff";
+
+        if (hash_table.find(hashIndex) == hash_table.end()) {
+            //cout << "ruff";
             list<string> newList = {currentStr};
             hash_table.insert({hashIndex, newList});
         } else {
             // gets current list at that hash index,
             // appends the current string
             // then replaces the list in the hash table with new list
-            cout << "meow";
+            //cout << "meow";
             list<string> prevList = hash_table.at(hashIndex);
             prevList.push_back(currentStr);
+
+            // for debugging
+            for (auto i : prevList) {
+            cout << i << ", ";
+            }
+            cout << endl;
+
             hash_table.insert({hashIndex, prevList});
         }
         inFile >> currentStr;
