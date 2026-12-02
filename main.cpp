@@ -33,13 +33,15 @@ int main() {
     while (!inFile.eof()) {
         int hashIndex = gen_hash_index(currentStr);
         
-        if (hash_table.find(hashIndex) == hash_table.end()) {
+        if (!hash_table.at(hashIndex) == hash_table.end()) {
+            cout << "ruff";
             list<string> newList = {currentStr};
             hash_table.insert({hashIndex, newList});
         } else {
             // gets current list at that hash index,
             // appends the current string
             // then replaces the list in the hash table with new list
+            cout << "meow";
             list<string> prevList = hash_table.at(hashIndex);
             prevList.push_back(currentStr);
             hash_table.insert({hashIndex, prevList});
@@ -47,15 +49,23 @@ int main() {
         inFile >> currentStr;
     }
 
-    int num = 0
+    int num = 0;
+    cout << setw(3) << "# " << setw(16) << "Key" << setw(16) << "Codes\n";
     for (auto it : hash_table) {
-        ++num
+        ++num;
         if (num > 100) {
             break;
         }
-        cout << setw(16) << "Key" << setw(16) << ""
+        cout << setw(3) << num << ":";
+        cout << setw(16) << it.first << setw(16);
+
+        for (auto i : it.second) {
+            cout << i << ", ";
+        }
+        cout << endl;
     
     }
+    cout << endl;
 
     return 0;
 }
