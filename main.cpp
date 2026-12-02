@@ -18,6 +18,9 @@ int main() {
     cin >> input;
     cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;*/
 
+    string MENU = "";
+
+
     map<int, list<string>> hash_table;
 
     ifstream inFile("lab-37-data-3.txt");
