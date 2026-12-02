@@ -42,16 +42,10 @@ int main() {
             // appends the current string
             // then replaces the list in the hash table with new list
             //cout << "meow";
-            list<string> prevList = hash_table.at(hashIndex);
-            prevList.push_back(currentStr);
-
-            // for debugging
-            for (auto i : prevList) {
-            cout << i << ", ";
-            }
-            cout << endl;
-
-            hash_table.insert({hashIndex, prevList});
+            hash_table.at(hashIndex).push_back(currentStr);
+            // list<string> prevList = hash_table.at(hashIndex);
+            // prevList.push_back(currentStr);
+            // hash_table.insert({hashIndex, prevList});
         }
         inFile >> currentStr;
     }
@@ -69,7 +63,7 @@ int main() {
         for (auto i : it.second) {
             cout << i << ", ";
         }
-        cout << endl;
+        cout << endl << endl << endl;
     
     }
     cout << endl;
