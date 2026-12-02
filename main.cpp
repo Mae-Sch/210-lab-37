@@ -31,12 +31,17 @@ int main() {
     inFile >> currentStr;
     while (!inFile.eof()) {
         int hashIndex = gen_hash_index(currentStr);
-
-        if (!hash_table.find(hashIndex)) {
-            lis<string> = {}
-            hash_table.insert({hashIndex, currentStr});
+        
+        if (hash_table.find(hashIndex) == hash_table.end()) {
+            list<string> newList = {currentStr};
+            hash_table.insert({hashIndex, newList});
         } else {
-            cout << "duplicate hash value\n";
+            // gets current list at that hash index,
+            // appends the current string
+            // then replaces the list in the hash table with new list
+            list<string> prevList = hash_table.find(hashIndex).second;
+            prevList.push_back(currentStr);
+            hash_table.insert({hashIndex, prevList});
         }
         inFile >> currentStr;
     }
