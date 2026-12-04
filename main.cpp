@@ -81,6 +81,27 @@ int main() {
                     cout << "\nstring " << inputCode << " could not be found\n\n";
             break;
             case 'A':
+                cout << "enter key to add: ";
+                cin >> inputCode;
+                found = false
+                // checks if code is already in table by iterating through list at hash index
+                if (hash_table.find(gen_hash_index(inputCode)) != hash_table.end()) {
+                    for (auto it : hash_table.find(gen_hash_index(inputCode)).second)
+                        if (it == inputCode)
+                            found = true;
+                }
+
+                if (found == true) {
+                    cout << "\nstring " << inputCode << " is already in the table\n\n";
+                } else {
+                    int hashIndex = gen_hash_index(inputCode);
+                    if (hash_table.find(hashIndex) == hash_table.end()) {
+                        list<string> newList = {inputCode};
+                        hash_table.insert({hashIndex, newList});
+                    } else {
+                        hash_table.at(hashIndex).push_back(inputCode);
+                    }
+                }
             break;
             case 'R':
             break;
