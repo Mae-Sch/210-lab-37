@@ -83,13 +83,14 @@ int main() {
             case 'A':
                 cout << "enter key to add: ";
                 cin >> inputCode;
-                found = false
+                found = false;
                 // checks if code is already in table by iterating through list at hash index
-                if (hash_table.find(gen_hash_index(inputCode)) != hash_table.end()) {
-                    for (auto it : hash_table.find(gen_hash_index(inputCode)).second)
-                        if (it == inputCode)
-                            found = true;
-                }
+                /*if (hash_table.find(gen_hash_index(inputCode)) != hash_table.end()) {
+                    auto hashIt = hash_table.find(gen_hash_index(inputCode));
+                    // if input code is in list at hash index, code is found
+                    if (find(hashIt.second.begin(), hashIt.second.end(), inputCode) == hashIt.second.end())
+                        found = true;
+                }*/
 
                 if (found == true) {
                     cout << "\nstring " << inputCode << " is already in the table\n\n";
