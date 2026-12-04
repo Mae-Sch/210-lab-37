@@ -31,23 +31,21 @@ int main() {
             list<string> newList = {currentStr};
             hash_table.insert({hashIndex, newList});
         } else {
-            // gets current list at that hash index,
-            // appends the current string
-            // then replaces the list in the hash table with new list
-            //cout << "meow";
             hash_table.at(hashIndex).push_back(currentStr);
-            // list<string> prevList = hash_table.at(hashIndex);
-            // prevList.push_back(currentStr);
-            // hash_table.insert({hashIndex, prevList});
         }
         inFile >> currentStr;
     }
 
-    const string MENU = ("P - print first 100 entries\nS - search for key\nA - add a key\nR - remove a key\nM- modify a key\nE - exit\n");
-    cout << MENU << "choice: ";
-    char choice;
-    cin >> choice;
+    // declarations used in switch-case loop
     int num = 0;
+    char choice;
+    const string MENU = ("P - print first 100 entries\nS - search for key\nA - add a key\nR - remove a key\nM- modify a key\nE - exit\n");
+    string inputCode;
+    bool found;
+
+    // start of menu
+    cout << MENU << "choice: ";
+    cin >> choice;
     while (choice != 'E') {
         int num = 0;
         switch(choice) {
@@ -68,6 +66,19 @@ int main() {
     cout << endl;
             break;
             case 'S':
+                cout << "enter key to search for: ";
+                cin >> inputCode;
+                found = false;
+                for (auto it : hash_table) {
+                    for (auto i : it.second) {
+                        if (i == inputCode) {
+                            cout << "\nstring " << inputCode << " is at hash " << it.first << endl << endl;
+                            found = true;
+                        }
+                    }
+                }
+                if (found == false)
+                    cout << "\nstring " << inputCode << " could not be found\n\n";
             break;
             case 'A':
             break;
@@ -76,7 +87,7 @@ int main() {
             case 'M':
             break;
             default:
-            cout << "\ninvalid choice. Try again.\n\n";
+            cout << "\n\ninvalid choice. Try again.\n\n";
         }
         cout << MENU << "choice: ";
         cin >> choice;
