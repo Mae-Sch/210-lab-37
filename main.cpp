@@ -125,6 +125,24 @@ int main() {
                 }
             break;
             case 'M':
+                cout << "enter key you would like to modify: ";
+                cin >> inputCode;
+                found = false;
+                for (auto it : hash_table) {
+                    for (auto i : it.second) {
+                        if (i == inputCode) {
+                            found = true;
+                            cout << "enter key you would like to replcae it with: ";
+                            cin >> inputCode;
+                            i = inputCode;
+                            break;
+                        }
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found)
+                    cout
             break;
             default:
             cout << "\n\ninvalid choice. Try again.\n\n";
