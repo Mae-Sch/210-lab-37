@@ -105,6 +105,24 @@ int main() {
                 }
             break;
             case 'R':
+                cout << "enter key to remove: ";
+                cin >> inputCode;
+                found = false;
+                for (auto it : hash_table){
+                    for (auto i : it.second) {
+                        if (i == inputCode) {
+                            it.second.remove(inputCode);
+                            cout << "\nstring " << inputCode << " removed\n\n";
+                            found = true;
+                            break;
+                        }
+                        if (found)
+                            break;
+                    }
+                }
+                if (!found) {
+                    cout << "\nstring " << inputCode << " was not in the table\n\n";
+                }
             break;
             case 'M':
             break;
