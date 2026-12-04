@@ -1,5 +1,5 @@
 // Mae Schweller
-// Comsc-210 lab 37
+// Comsc-210 lab 38
 
 #include <iostream>
 #include <string>
@@ -12,15 +12,6 @@ using namespace std;
 int gen_hash_index(string);
 
 int main() {
-    // testing code
-    /*string input;
-    cout << "enter string to sum ascii of: ";
-    cin >> input;
-    cout << "the sum of ascii characters in " << input << " is " << sum_ascii(input) << endl;*/
-
-    string MENU = "";
-
-
     map<int, list<string>> hash_table;
 
     ifstream inFile("lab-37-data-3.txt");
@@ -29,7 +20,6 @@ int main() {
         cout << "File could not be opened\n";
         return -1;
     }
-
     // reads each code into the hashmap, with the sum of its ascii codes as the index
     string currentStr;
     inFile >> currentStr;
@@ -53,22 +43,44 @@ int main() {
         inFile >> currentStr;
     }
 
+    const string MENU = ("P - print first 100 entries\nS - search for key\nA - add a key\nR - remove a key\nM- modify a key\nE - exit\n");
+    cout << MENU << "choice: ";
+    char choice;
+    cin >> choice;
     int num = 0;
-    cout << setw(3) << "# " << setw(16) << "Key" << setw(16) << "Codes\n";
-    for (auto it : hash_table) {
-
-        for (auto i : it.second) {
-            ++num;
-            if (num > 100) {
-            break;
-        }
-        cout << setw(3) << num << ":";
-        cout << setw(16) << it.first << setw(16);
-        cout << i << endl;
-        }
-    
-    }
+    while (choice != 'E') {
+        int num = 0;
+        switch(choice) {
+            case 'P':
+                // prints first 100 keys
+                cout << setw(3) << "# " << setw(16) << "Hash" << setw(16) << "Strings\n";
+                for (auto it : hash_table) {
+                    for (auto i : it.second) {
+                    ++num;
+                    if (num > 100) {
+                        break;
+                    }
+                    cout << setw(3) << num << ":";
+                    cout << setw(16) << it.first << setw(16);
+                    cout << i << endl;
+                    }
+                }
     cout << endl;
+            break;
+            case 'S':
+            break;
+            case 'A':
+            break;
+            case 'R':
+            break;
+            case 'M':
+            break;
+            default:
+            cout << "\ninvalid choice. Try again.\n\n";
+        }
+        cout << MENU << "choice: ";
+        cin >> choice;
+    }
 
     return 0;
 }
