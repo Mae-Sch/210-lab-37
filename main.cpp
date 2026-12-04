@@ -46,6 +46,7 @@ int main() {
     // start of menu
     cout << MENU << "choice: ";
     cin >> choice;
+    // accounts for E being exit
     while (choice != 'E') {
         int num = 0;
         switch(choice) {
