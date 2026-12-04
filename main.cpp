@@ -142,7 +142,7 @@ int main() {
                     }
                 }
                 if (!found)
-                    cout
+                    cout << "\nstring " << inputCode << " not in table\n\n";
             break;
             default:
             cout << "\n\ninvalid choice. Try again.\n\n";
